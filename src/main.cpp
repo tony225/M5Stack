@@ -104,6 +104,7 @@ bool BLEConnected = false;
 bool returnToMenu;
 bool isSleeping = false;
 bool isScreenOff = false;
+bool isScreensaverActive = false;
 bool dimmer = false;
 char timeStr[12];
 time_t localTime;
