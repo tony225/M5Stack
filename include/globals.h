@@ -184,6 +184,7 @@ extern int currentScreenBrightness;
 extern unsigned long previousMillis;
 extern bool isSleeping;
 extern bool isScreenOff;
+extern bool isScreensaverActive;
 extern bool dimmer;
 
 extern volatile bool NextPress;
