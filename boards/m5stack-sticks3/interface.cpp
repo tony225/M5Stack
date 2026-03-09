@@ -200,7 +200,10 @@ void powerOff() { M5.Power.powerOff(); }
 ** location: mykeyboard.cpp
 ** Btn logic to tornoff the device (name is odd btw)
 **********************************************************************/
-void checkReboot() {}
+void checkReboot() {
+    // Short hold on DW_BTN → screensaver
+    SCREENSAVER_BTN_TRIGGER(DW_BTN, BTN_ACT);
+}
 
 bool isCharging() {
     // Strategy to stop buzzing
