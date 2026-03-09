@@ -392,7 +392,12 @@ void powerOff() {}
 ** location: mykeyboard.cpp
 ** Btn logic to turn off the device (name is odd btw)
 **********************************************************************/
-void checkReboot() {}
+void checkReboot() {
+    // DEEPSLEEP_WAKEUP_PIN = 0 (boot button) → short hold = screensaver
+#if defined(DEEPSLEEP_WAKEUP_PIN) && DEEPSLEEP_WAKEUP_PIN >= 0
+    SCREENSAVER_BTN_TRIGGER(DEEPSLEEP_WAKEUP_PIN, DEEPSLEEP_PIN_ACT);
+#endif
+}
 
 /*********************************************************************
 ** Function: _setup_codec_speaker
