@@ -91,6 +91,9 @@ void powerOff() {
 ** Btn logic to turn off the device (name is odd btw)
 **********************************************************************/
 void checkReboot() {
+    // Short hold on UP_BTN → screensaver; longer hold → power off
+    SCREENSAVER_BTN_TRIGGER(UP_BTN, BTN_ACT);
+
     int countDown = 0;
     /* Long press power off */
     if (digitalRead(UP_BTN) == LOW) {
