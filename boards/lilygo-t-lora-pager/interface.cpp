@@ -11,6 +11,20 @@ extern RotaryEncoder *encoder;
 RotaryEncoder *encoder = nullptr;
 IRAM_ATTR void checkPosition() { encoder->tick(); }
 
+/*********************************************************************
+**  Screensaver board hooks — T-Lora-Pager
+**********************************************************************/
+void _screensaver_board_enter() {
+    detachInterrupt(digitalPinToInterrupt(ENCODER_INA));
+    detachInterrupt(digitalPinToInterrupt(ENCODER_INB));
+}
+
+void _screensaver_board_exit() {
+    if (encoder) encoder->setPosition(0);
+    attachInterrupt(digitalPinToInterrupt(ENCODER_INA), checkPosition, CHANGE);
+    attachInterrupt(digitalPinToInterrupt(ENCODER_INB), checkPosition, CHANGE);
+}
+
 // GPIO expander
 #include <ExtensionIOXL9555.hpp>
 ExtensionIOXL9555 io;
@@ -380,6 +394,17 @@ END:
 }
 
 void powerOff() { PPM.shutdown(); }
+
+/*********************************************************************
+** Function: checkReboot
+** BK_BTN short hold → screensaver
+**********************************************************************/
+void checkReboot() {
+#if defined(BK_BTN) && BK_BTN >= 0
+    SCREENSAVER_BTN_TRIGGER(BK_BTN, BTN_ACT);
+#endif
+}
+
 
 /***************************************************************************************
 ** Function name: isCharging()
