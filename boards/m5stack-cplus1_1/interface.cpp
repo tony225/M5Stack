@@ -67,6 +67,9 @@ void powerOff() { axp192.PowerOff(); }
 ** Btn logic to tornoff the device (name is odd btw)
 **********************************************************************/
 void checkReboot() {
+    // Short hold on UP_BTN (GPIO 0) → screensaver
+    SCREENSAVER_BTN_TRIGGER(UP_BTN, BTN_ACT);
+
     int countDown = 0;
     /* Long press power off */
     if (axp192.GetBtnPress()) {
