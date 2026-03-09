@@ -164,6 +164,9 @@ void powerOff() { PPM.shutdown(); }
 ** Btn logic to tornoff the device (name is odd btw)
 **********************************************************************/
 void checkReboot() {
+    // Short hold on ESC_BTN → screensaver; longer hold → power off
+    SCREENSAVER_BTN_TRIGGER(ESC_BTN, BTN_ACT);
+
     int countDown;
     /* Long press power off */
     if (digitalRead(ESC_BTN) == BTN_ACT) {

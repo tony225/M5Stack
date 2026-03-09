@@ -203,6 +203,11 @@ void powerOff() {
 
 void checkReboot() {
 #ifdef T_DISPLAY_S3
+    // Short hold on UP_BTN alone → screensaver; UP+DW combo → power off
+    if (digitalRead(DW_BTN) != BTN_ACT) {
+        SCREENSAVER_BTN_TRIGGER(UP_BTN, BTN_ACT);
+    }
+
     int countDown = 0;
     /* Long press power off */
     if (digitalRead(UP_BTN) == BTN_ACT && digitalRead(DW_BTN) == BTN_ACT) {
