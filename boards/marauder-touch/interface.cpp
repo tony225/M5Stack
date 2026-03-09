@@ -8,6 +8,17 @@ CYD28_TouchR touch(320, 240);
 #include <RotaryEncoder.h>
 RotaryEncoder *encoder = nullptr;
 IRAM_ATTR void checkPosition() { encoder->tick(); }
+
+void _screensaver_board_enter() {
+    detachInterrupt(digitalPinToInterrupt(ENCODER_INA));
+    detachInterrupt(digitalPinToInterrupt(ENCODER_INB));
+}
+
+void _screensaver_board_exit() {
+    if (encoder) encoder->setPosition(0);
+    attachInterrupt(digitalPinToInterrupt(ENCODER_INA), checkPosition, CHANGE);
+    attachInterrupt(digitalPinToInterrupt(ENCODER_INB), checkPosition, CHANGE);
+}
 #endif
 
 /***************************************************************************************
